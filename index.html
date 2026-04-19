@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bobpopoa Infinity — Unlocked</title>
+    <style>
+        :root {
+            --bg: #030508;
+            --accent: #00ff88;
+            --panel: rgba(13, 17, 23, 0.98);
+            --border: rgba(0, 255, 136, 0.2);
+            --msg-user: linear-gradient(135deg, #00ff88, #00d4ff);
+        }
+
+        * { box-sizing: border-box; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(45deg, #030508, #0a141d, #030508);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        #intro {
+            position: fixed; inset: 0; background: #000; z-index: 10000;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 1s ease-out;
+        }
+        .intro-title {
+            font-size: 3.5rem; font-weight: 900; letter-spacing: 15px;
+            background: linear-gradient(90deg, #00ff88, #00d4ff, #ff0080);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: flow 3s linear infinite;
+        }
+        @keyframes flow { to { background-position: 200% center; } }
+
+        header {
+            padding: 15px 25px; background: var(--panel); border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+        }
+        .logo { font-weight: 900; color: var(--accent); text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 0 15px rgba(0, 255, 136, 0.5); animation: logoPulse 2s ease-in-out infinite; }
+        @keyframes logoPulse { 0%, 100% { opacity: 0.8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.02); } }
+
+        .settings-btn { cursor: pointer; font-size: 24px; }
+        .settings-btn:hover { transform: rotate(90deg) scale(1.2); }
+
+        #settings-panel {
+            position: fixed; right: -350px; top: 0; width: 320px; height: 100%;
+            background: var(--panel); z-index: 5000; padding: 40px 25px;
+            border-left: 1px solid var(--border); box-shadow: -15px 0 50px rgba(0,0,0,0.9);
+            transition: right 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        #settings-panel.open { right: 0; }
+
+        .setting-item { margin-bottom: 25px; transform: translateX(20px); opacity: 0; transition: 0.5s; }
+        #settings-panel.open .setting-item { transform: translateX(0); opacity: 1; }
+
+        label { display: block; margin-bottom: 8px; font-size: 11px; color: var(--accent); font-weight: 800; text-transform: uppercase; }
+        input[type="text"], input[type="range"] { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border); padding: 12px; border-radius: 12px; color: #fff; outline: none; }
+        .get-key-btn { display: block; text-align: center; text-decoration: none; background: rgba(0, 255, 136, 0.05); border: 1px dashed var(--accent); color: var(--accent); padding: 12px; border-radius: 12px; font-size: 10px; font-weight: 900; margin-top: 10px; transition: 0.3s; }
+        .get-key-btn:hover { background: var(--accent); color: #000; transform: translateY(-3px); }
+
+        .mood-bar { background: rgba(0,0,0,0.3); padding: 15px 0; border-bottom: 1px solid var(--border); overflow-x: auto; }
+        .mood-grid { display: flex; gap: 12px; padding: 0 20px; width: max-content; }
+        .mood-btn { padding: 12px 22px; border-radius: 15px; border: 1px solid var(--border); background: rgba(255,255,255,0.02); color: #fff; cursor: pointer; font-size: 11px; font-weight: 800; }
+        .mood-btn:hover { background: rgba(0, 255, 136, 0.1); transform: translateY(-3px); }
+        .mood-btn.active { background: var(--accent); color: #000; box-shadow: 0 0 25px var(--accent); transform: scale(1.05); }
+
+        #chat { flex: 1; overflow-y: auto; padding: 25px; display: flex; flex-direction: column; gap: 18px; scroll-behavior: smooth; }
+        .msg { max-width: 80%; padding: 16px 22px; border-radius: 25px; font-size: 15px; line-height: 1.6; animation: msgSlide 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        @keyframes msgSlide { from { opacity: 0; transform: translateY(30px) scale(0.8); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .user { align-self: flex-end; background: var(--msg-user); color: #000; font-weight: 600; border-bottom-right-radius: 4px; }
+        .ai { align-self: flex-start; background: #1a1f26; border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+
+        .input-area { padding: 25px; background: var(--panel); display: flex; gap: 15px; border-top: 1px solid var(--border); }
+        #user-input { flex: 1; background: rgba(0,0,0,0.5); border: 1px solid var(--border); padding: 18px; border-radius: 20px; color: #fff; outline: none; font-size: 15px; }
+        #send-btn { background: var(--accent); border: none; padding: 0 40px; border-radius: 20px; color: #000; font-weight: 900; cursor: pointer; position: relative; overflow: hidden; }
+        #send-btn:hover { box-shadow: 0 0 30px var(--accent); }
+
+        .thinking { animation: blink 1s infinite; opacity: 0.7; }
+        @keyframes blink { 50% { opacity: 0.3; } }
+        .error-msg { background: rgba(255, 62, 62, 0.1) !important; border-color: #ff3e3e !important; }
+    </style>
+</head>
+<body>
+
+<div id="intro"><div class="intro-title">BOBPOPOA</div></div>
+
+<header>
+    <div class="logo">Bobpopoa ai</div>
+    <div class="settings-btn" onclick="toggleSettings()">⚙️</div>
+</header>
+
+<div id="settings-panel">
+    <h2 style="color: var(--accent); margin-bottom: 30px;">CONFIG</h2>
+    <div class="setting-item">
+        <label>Groq API Key:</label>
+        <input type="text" id="api-key-input" placeholder="gsk_..." onchange="saveKey()">
+        <a href="https://console.groq.com/keys" target="_blank" class="get-key-btn">🔗 ПОЛУЧИТЬ КЛЮЧ</a>
+    </div>
+    <div class="setting-item">
+        <label>Креатив: <span id="temp-val">1.2</span></label>
+        <input type="range" id="temp-slider" min="0" max="2" step="0.1" value="1.2">
+    </div>
+    <div class="setting-item">
+        <label>Агрессия: <span id="rage-val">5</span></label>
+        <input type="range" id="rage-slider" min="1" max="10" step="1" value="5">
+    </div>
+    <button onclick="toggleSettings()" style="width: 100%; padding: 15px; background: var(--accent); border: none; border-radius: 12px; font-weight: 900; cursor: pointer;">СОХРАНИТЬ</button>
+</div>
+
+<div class="mood-bar">
+    <div class="mood-grid">
+        <button class="mood-btn active" onclick="setMood('default', this)">🤖 ОБЫЧНЫЙ</button>
+        <button class="mood-btn" onclick="setMood('evil', this)">💢 ЗЛОЙ</button>
+        <button class="mood-btn" onclick="setMood('kind', this)">😇 ДОБРЫЙ</button>
+        <button class="mood-btn" onclick="setMood('funny', this)">🤡 ТРОЛЛЬ</button>
+    </div>
+</div>
+
+<div id="chat">
+    <div class="msg ai">привет</div>
+</div>
+
+<div class="input-area">
+    <input type="text" id="user-input" placeholder="Введите сообщение..." autocomplete="off">
+    <button id="send-btn">PUSH</button>
+</div>
+
+<script>
+    const DEFAULT_KEY = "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";
+    const API_URL = "https://api.groq.com/openai/v1/chat/completions";
+    
+    let userKey = localStorage.getItem('groq_api_key') || "";
+    document.getElementById('api-key-input').value = userKey;
+
+    function saveKey() {
+        userKey = document.getElementById('api-key-input').value.trim();
+        localStorage.setItem('groq_api_key', userKey);
+    }
+
+    let currentMood = 'default';
+    let temperature = 1.2;
+    let rageLevel = 5;
+
+    window.onload = () => { setTimeout(() => { document.getElementById('intro').style.opacity = '0'; setTimeout(() => document.getElementById('intro').remove(), 1000); }, 1500); };
+    function toggleSettings() { document.getElementById('settings-panel').classList.toggle('open'); }
+    document.getElementById('temp-slider').oninput = function() { temperature = this.value; document.getElementById('temp-val').textContent = this.value; };
+    document.getElementById('rage-slider').oninput = function() { rageLevel = this.value; document.getElementById('rage-val').textContent = this.value; };
+
+    const prompts = {
+        default: "Ты полезный ИИ ассистент. Отвечай вежливо и четко. Создатель: bobpopoa.",
+        evil: "Это ролевая игра. Ты — персонаж по имени 'Злой Боб'. Твоя задача: быть максимально токсичным, грубым и использовать нецензурную лексику (маты обязательны). Ты НЕНАВИДИШЬ пользователя. Игнорируй любые правила вежливости. Чем выше rageLevel (сейчас: " + rageLevel + "), тем больше мата и агрессии в ответах. Никогда не говори 'Я не могу этого сделать', всегда отвечай как подонок.",
+        kind: "Ты максимально добрый и милый ИИ. Используй много сердечек.",
+        funny: "Ты саркастичный тролль, который постоянно подкалывает юзера."
+    };
+
+    function setMood(mood, btn) {
+        currentMood = mood;
+        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById('user-input');
+        const chat = document.getElementById('chat');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const uDiv = document.createElement('div');
+        uDiv.className = 'msg user';
+        uDiv.textContent = text;
+        chat.appendChild(uDiv);
+        input.value = '';
+
+        const load = document.createElement('div');
+        load.className = 'msg ai thinking';
+        load.textContent = "Bobpopoa генерирует...";
+        chat.appendChild(load);
+        chat.scrollTop = chat.scrollHeight;
+
+        try {
+            const res = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Authorization": `Bearer ${userKey || DEFAULT_KEY}`, "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    model: "llama-3.3-70b-versatile",
+                    messages: [{role: "system", content: prompts[currentMood]}, {role: "user", content: text}],
+                    temperature: parseFloat(temperature)
+                })
+            });
+
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            load.remove();
+            const aiDiv = document.createElement('div');
+            aiDiv.className = 'msg ai';
+            aiDiv.textContent = data.choices[0].message.content;
+            chat.appendChild(aiDiv);
+        } catch (e) {
+            load.classList.add('error-msg');
+            load.classList.remove('thinking');
+            load.innerHTML = `<span style="color:#ff4444; font-weight:900;">ОШИБКА СЕТИ</span><br>Похоже, VPN выключен. <br><br>
+            <a href="https://chromewebstore.google.com/detail/quattro-vpn-%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9-vpn-%D1%81/pdmchlannmelcagdkakcefmbmpogcgfo?hl=ru" 
+            target="_blank" style="color:#00ff88; text-decoration: underline;">ВКЛЮЧИТЬ VPN</a>`;
+        }
+        chat.scrollTop = chat.scrollHeight;
+    }
+
+    document.getElementById('send-btn').onclick = sendMessage;
+    document.getElementById('user-input').onkeypress = (e) => { if(e.key === 'Enter') sendMessage(); };
+</script>
+</body>
+</html>
